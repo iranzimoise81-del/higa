@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BurnaStore Admin</title>
+  <link rel="stylesheet" href="admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">🛍️ BurnaStore</div>
+    <nav class="sidebar-nav">
+      <button class="sidebar-link active" data-tab="products">📦 Products</button>
+      <button class="sidebar-link" data-tab="orders">📋 Orders</button>
+      <button class="sidebar-link" data-tab="stats">📊 Stats</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="/" class="sidebar-link">🛒 View Store</a>
+      <button id="admin-logout" class="sidebar-link">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <h1 id="page-title">Products</h1>
+      <div class="topbar-right">
+        <span id="admin-name">Admin</span>
+      </div>
+    </header>
+
+    <!-- Products Tab -->
+    <section id="tab-products" class="tab-content">
+      <div class="tab-header">
+        <h2>All Products in Stock</h2>
+        <button id="add-product-btn" class="btn btn-primary">+ Add Product</button>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Sizes</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="products-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Orders Tab -->
+    <section id="tab-orders" class="tab-content hidden">
+      <div class="tab-header">
+        <h2>Client Orders</h2>
+      </div>
+      <div id="orders-list"></div>
+    </section>
+
+    <!-- Stats Tab -->
+    <section id="tab-stats" class="tab-content hidden">
+      <div class="tab-header">
+        <h2>Store Statistics</h2>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <!-- Product Edit/Add Modal -->
+    <div id="product-modal-overlay" class="modal-overlay hidden"></div>
+    <div id="product-modal" class="admin-modal hidden">
+      <div class="modal-header-bar">
+        <h3 id="product-modal-title">Add Product</h3>
+        <button id="close-product-modal" class="close-btn">&times;</button>
+      </div>
+      <form id="product-form">
+        <input type="hidden" id="pf-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="pf-name" required placeholder="Classic Denim Jacket" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="pf-category">
+              <option value="clothes">Clothes</option>
+              <option value="shoes">Shoes</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price ($)</label>
+            <input type="number" id="pf-price" step="0.01" min="0" required placeholder="89.99" />
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number" id="pf-stock" min="0" required placeholder="50" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Emoji / Image</label>
+            <input type="text" id="pf-emoji" required placeholder="🧥" />
+          </div>
+          <div class="form-group">
+            <label>Sizes (comma-separated)</label>
+            <input type="text" id="pf-sizes" required placeholder="S,M,L,XL" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="pf-description" required placeholder="Product description..."></textarea>
+        </div>
+        <button type="submit" id="product-form-submit" class="btn btn-primary">Save Product</button>
+      </form>
+    </div>
+
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

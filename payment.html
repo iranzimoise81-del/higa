@@ -1,0 +1,151 @@
+D<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment — BurnaStore</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="payment.css" />
+</head>
+<body>
+  <div class="payment-page">
+
+    <!-- Header -->
+    <header class="pay-header">
+      <a href="/" class="pay-logo">🛍️ BurnaStore</a>
+    </header>
+
+    <!-- Main Card -->
+    <main class="pay-main">
+
+      <!-- Order Summary Card -->
+      <div class="pay-card order-summary-card">
+        <div class="pay-card-title">
+          <span class="pay-icon">🧾</span> Order Summary
+        </div>
+        <div id="order-items-list" class="order-items-list">
+          <!-- populated by JS -->
+        </div>
+        <div class="order-divider"></div>
+        <div class="order-total-row">
+          <span>Total to Pay</span>
+          <span id="order-grand-total" class="grand-total-amount">$0.00</span>
+        </div>
+        <div class="order-id-row">
+          Order <span id="order-id-label">#—</span>
+        </div>
+      </div>
+
+      <!-- Payment Instructions Card -->
+      <div class="pay-card payment-info-card">
+        <div class="pay-card-title">
+          <span class="pay-icon">📲</span> Complete Your Payment
+        </div>
+        <p class="payment-instruction">
+          Send the exact total above via <strong>Mobile Money</strong> to the number below, then confirm your payment.
+        </p>
+
+        <div class="momo-box">
+          <div class="momo-label">Mobile Money Number</div>
+          <div class="momo-number">+250 795 667 891</div>
+          <div class="momo-name">Muhire SELIYE</div>
+          <button class="copy-btn" onclick="copyNumber()">📋 Copy Number</button>
+        </div>
+
+        <div class="pay-steps">
+          <div class="pay-step">
+            <span class="step-num">1</span>
+            <span>Open your Mobile Money app</span>
+          </div>
+          <div class="pay-step">
+            <span class="step-num">2</span>
+            <span>Send <strong id="step-amount">the total</strong> to <strong>+250 795 667 891</strong></span>
+          </div>
+          <div class="pay-step">
+            <span class="step-num">3</span>
+            <span>Use your Order ID as the payment reference</span>
+          </div>
+          <div class="pay-step">
+            <span class="step-num">4</span>
+            <span>Click <strong>Confirm Payment</strong> below</span>
+          </div>
+        </div>
+
+        <button class="confirm-btn" id="confirm-btn" onclick="confirmPayment()">
+          ✅ Confirm Payment
+        </button>
+
+        <div id="confirm-msg" class="confirm-msg hidden"></div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="pay-footer">
+      <p>&copy; 2026 BurnaStore — Clothes & Shoes. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Read order data from URL params or localStorage
+    const params = new URLSearchParams(window.location.search);
+    const orderId   = params.get("order_id") || localStorage.getItem("pay_order_id") || "—";
+    const total     = parseFloat(params.get("total") || localStorage.getItem("pay_total") || 0);
+    const itemsRaw  = localStorage.getItem("pay_items");
+    const items     = itemsRaw ? JSON.parse(itemsRaw) : [];
+
+    // Populate order summary
+    document.getElementById("order-id-label").textContent = "#" + orderId;
+    document.getElementById("order-grand-total").textContent = "$" + total.toFixed(2);
+    document.getElementById("step-amount").textContent = "$" + total.toFixed(2);
+
+    const list = document.getElementById("order-items-list");
+    if (items.length > 0) {
+      items.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "order-item-row";
+        row.innerHTML = `
+          <span class="item-emoji">${item.emoji || "📦"}</span>
+          <span class="item-name">${item.name}${item.size ? " <em>("+item.size+")</em>" : ""} × ${item.qty}</span>
+          <span class="item-price">$${(item.price * item.qty).toFixed(2)}</span>
+        `;
+        list.appendChild(row);
+      });
+    } else {
+      list.innerHTML = `<p class="no-items">No item details available.</p>`;
+    }
+
+    function copyNumber() {
+      navigator.clipboard.writeText("+250795667891").then(() => {
+        const btn = document.querySelector(".copy-btn");
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => btn.textContent = "📋 Copy Number", 2000);
+      });
+    }
+
+    function confirmPayment() {
+      const btn = document.getElementById("confirm-btn");
+      const msg = document.getElementById("confirm-msg");
+      btn.disabled = true;
+      btn.textContent = "Processing...";
+      setTimeout(() => {
+        btn.classList.add("hidden");
+        msg.classList.remove("hidden");
+        msg.innerHTML = `
+          <div class="confirmed-icon">🎉</div>
+          <div class="confirmed-title">Thank You!</div>
+          <div class="confirmed-body">
+            Your payment for Order <strong>#${orderId}</strong> has been submitted.<br>
+            We will confirm it shortly. Check your email for updates.
+          </div>
+          <a href="/" class="back-store-btn">← Continue Shopping</a>
+        `;
+        // Clear localStorage
+        localStorage.removeItem("pay_order_id");
+        localStorage.removeItem("pay_total");
+        localStorage.removeItem("pay_items");
+      }, 1200);
+    }
+  </script>
+</body>
+</html>

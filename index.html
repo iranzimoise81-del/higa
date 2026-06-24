@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BurnaStore - Clothes & Shoes</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ========== LOGIN PAGE ========== -->
+  <div id="login-page" class="login-page">
+    <div class="login-bg">
+      <div class="login-shape login-shape-1"></div>
+      <div class="login-shape login-shape-2"></div>
+      <div class="login-shape login-shape-3"></div>
+    </div>
+    <div class="login-container">
+      <div class="login-left">
+        <div class="login-brand">
+          <span class="login-logo">🛍️</span>
+          <h1>BurnaStore</h1>
+          <p>Clothes & Shoes for Everyone</p>
+        </div>
+        <div class="login-features">
+          <div class="login-feature">
+            <span class="login-feature-icon">👟</span>
+            <span>Trending Shoes</span>
+          </div>
+          <div class="login-feature">
+            <span class="login-feature-icon">👕</span>
+            <span>Stylish Clothes</span>
+          </div>
+          <div class="login-feature">
+            <span class="login-feature-icon">🚚</span>
+            <span>Free Shipping</span>
+          </div>
+        </div>
+      </div>
+      <div class="login-right">
+        <div class="login-card">
+          <h2 id="login-title">Welcome Back</h2>
+          <p id="login-subtitle" class="login-subtitle">Log in to your account</p>
+          <form id="login-form">
+            <div id="login-name-group" class="form-group hidden">
+              <label for="login-name">Full Name</label>
+              <input type="text" id="login-name" placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" required placeholder="you@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" required placeholder="Min 6 characters" />
+            </div>
+            <button type="submit" id="login-submit-btn" class="login-submit-btn">Log In</button>
+            <p id="login-msg" class="checkout-msg hidden"></p>
+          </form>
+          <div class="login-switch">
+            <span id="login-switch-text">Don't have an account?</span>
+            <button id="login-switch-btn" class="auth-switch-btn">Sign Up</button>
+          </div>
+          <div class="login-admin-btn-wrap">
+            <button id="admin-login-btn" class="login-admin-btn" type="button">
+              <span class="admin-icon">🔐</span> Admin Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DASHBOARD PAGE ========== -->
+  <div id="dashboard-page" class="hidden">
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">🛍️ BurnaStore</a>
+      <div class="nav-links">
+        <input type="text" id="search-input" class="search-input" placeholder="Search products..." />
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="clothes">Clothes</button>
+        <button class="filter-btn" data-filter="shoes">Shoes</button>
+      </div>
+      <button id="cart-btn" class="cart-button">
+        🛒 Cart <span id="cart-count">0</span>
+      </button>
+      <button id="user-btn" class="user-button">
+        <span id="user-avatar" class="user-avatar hidden">U</span>
+        <span id="user-btn-text">Sign In</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Style for <span class="highlight">Everyone</span></h1>
+      <p>Discover the latest trends in clothes and shoes at unbeatable prices.</p>
+    </div>
+  </header>
+
+  <!-- Products -->
+  <main>
+    <section class="products-section">
+      <h2 class="section-title">Our Products</h2>
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+  </main>
+
+  <!-- Cart Sidebar -->
+  <div id="cart-overlay" class="cart-overlay hidden"></div>
+  <aside id="cart-sidebar" class="cart-sidebar hidden">
+    <div class="cart-header">
+      <h2>🛒 Your Cart</h2>
+      <button id="close-cart" class="close-btn">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-price">$0.00</span>
+      </div>
+      <button id="checkout-btn" class="checkout-btn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+  <div id="product-modal" class="product-modal hidden">
+    <button id="close-modal" class="close-btn">&times;</button>
+    <div id="modal-content" class="modal-content"></div>
+  </div>
+
+  <!-- Checkout Form Modal -->
+  <div id="checkout-overlay" class="modal-overlay hidden"></div>
+  <div id="checkout-modal" class="product-modal hidden" style="width:460px">
+    <button id="close-checkout" class="close-btn">&times;</button>
+    <div class="modal-body" style="padding:2rem">
+      <h2 style="margin-bottom:1.2rem">Complete Your Order</h2>
+      <form id="checkout-form">
+        <div class="form-group">
+          <label for="cust-name">Full Name</label>
+          <input type="text" id="cust-name" required placeholder="John Doe" />
+        </div>
+        <div class="form-group">
+          <label for="cust-email">Email</label>
+          <input type="email" id="cust-email" required placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="cust-address">Shipping Address</label>
+          <textarea id="cust-address" required placeholder="123 Main St, City, Country"></textarea>
+        </div>
+        <div class="cart-total" style="margin-bottom:1.2rem">
+          <span>Order Total:</span>
+          <span id="checkout-total">$0.00</span>
+        </div>
+        <button type="submit" class="modal-add-btn">Place Order</button>
+        <p id="checkout-msg" class="checkout-msg hidden"></p>
+      </form>
+    </div>
+  </div>
+
+  </div><!-- end #dashboard-page -->
+
+  <!-- Footer (outside dashboard so login page is clean) -->
+  <footer id="dashboard-footer" class="footer hidden">
+    <p>&copy; 2026 BurnaStore — Clothes & Shoes. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

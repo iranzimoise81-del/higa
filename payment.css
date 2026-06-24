@@ -1,0 +1,246 @@
+/* ===== BurnaStore — Payment Page ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:    #2563eb;
+  --primary-dk: #1d4ed8;
+  --success:    #059669;
+  --bg:         #f1f5f9;
+  --card:       #ffffff;
+  --text:       #1e293b;
+  --text-light: #64748b;
+  --border:     #e2e8f0;
+  --radius:     16px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ===== Header ===== */
+.pay-header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+}
+.pay-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+/* ===== Main layout ===== */
+.pay-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .pay-main { grid-template-columns: 1fr; }
+}
+
+/* ===== Cards ===== */
+.pay-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+
+.pay-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+}
+.pay-icon { font-size: 1.2rem; }
+
+/* ===== Order Summary ===== */
+.order-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+.item-emoji { font-size: 1.3rem; flex-shrink: 0; }
+.item-name  { flex: 1; color: var(--text); }
+.item-name em { color: var(--text-light); font-style: normal; font-size: 0.82rem; }
+.item-price { font-weight: 600; color: var(--primary); white-space: nowrap; }
+
+.order-divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 1rem 0;
+}
+.order-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.grand-total-amount {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.order-id-row {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+.no-items { color: var(--text-light); font-size: 0.9rem; }
+
+/* ===== Payment Info ===== */
+.payment-instruction {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 1.2rem;
+  line-height: 1.6;
+}
+
+.momo-box {
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: #fff;
+  border-radius: 12px;
+  padding: 1.3rem 1.5rem;
+  margin-bottom: 1.4rem;
+  text-align: center;
+}
+.momo-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 0.4rem;
+}
+.momo-number {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+.momo-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.9;
+  margin-bottom: 0.8rem;
+}
+.copy-btn {
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.4);
+  color: #fff;
+  padding: 0.4rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.28); }
+
+/* ===== Steps ===== */
+.pay-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.pay-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+.step-num {
+  min-width: 24px;
+  height: 24px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ===== Confirm button ===== */
+.confirm-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: var(--success);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.confirm-btn:hover:not(:disabled) {
+  background: #047857;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(5,150,105,0.35);
+}
+.confirm-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* ===== Confirmed state ===== */
+.confirm-msg {
+  text-align: center;
+  padding: 1rem 0;
+}
+.confirmed-icon  { font-size: 3rem; margin-bottom: 0.5rem; }
+.confirmed-title { font-size: 1.3rem; font-weight: 800; color: var(--success); margin-bottom: 0.5rem; }
+.confirmed-body  { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; margin-bottom: 1.2rem; }
+
+.back-store-btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+.back-store-btn:hover { background: var(--primary-dk); }
+
+/* ===== Footer ===== */
+.pay-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-light);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
